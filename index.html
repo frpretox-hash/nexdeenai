@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NexDeen AI - الذكاء الاصطناعي الإسلامي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== RESET ===== */
+        *, *::before, *::after {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+            outline: none !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --forest:      #052512;
+            --green-1:     #0A3D1F;
+            --green-2:     #0E5229;
+            --green-3:     #166534;
+            --green-4:     #1A7A3E;
+            --gold:        #D4AF37;
+            --gold-2:      #E8C94A;
+            --gold-3:      #F5D76E;
+            --gold-dim:    #8A6F1E;
+            --cream:       #F5EDD5;
+            --surface:     rgba(10, 30, 15, 0.85);
+            --surface-2:   rgba(8, 25, 12, 0.92);
+            --glass:       rgba(14, 82, 41, 0.18);
+            --border:      rgba(212, 175, 55, 0.3);
+            --border-h:    rgba(212, 175, 55, 0.8);
+            --text:        #E8D9A8;
+            --text-dim:    rgba(232, 217, 168, 0.6);
+            --shadow:      0 8px 32px rgba(0,0,0,0.6);
+            --shadow-gold: 0 0 20px rgba(212,175,55,0.25);
+            --red:         #e05252;
+            --font-display:'Cinzel', serif;
+            --font-ar:     'Noto Naskh Arabic', 'Amiri', serif;
+        }
+
+        body.light-mode {
+            --forest:    #EDF7ED;
+            --green-1:   #D4EDDA;
+            --green-2:   #B8DEC0;
+            --green-3:   #166534;
+            --surface:   rgba(255,255,255,0.9);
+            --surface-2: rgba(240,248,242,0.95);
+            --glass:     rgba(22, 101, 52, 0.08);
+            --border:    rgba(22, 101, 52, 0.25);
+            --border-h:  rgba(22, 101, 52, 0.7);
+            --text:      #0A3D1F;
+            --text-dim:  rgba(10, 61, 31, 0.6);
+        }
+
+        html, body { width:100%; height:100%; overflow:hidden; font-family:var(--font-ar); }
+
+        body {
+            background: var(--forest);
+            color: var(--text);
+            direction: rtl;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* ===== BACKGROUND ===== */
+        .stars-bg {
+            position:fixed; inset:0; z-index:0;
+            pointer-events:none; overflow:hidden;
+        }
+        .stars-bg::before {
+            content:''; position:absolute; inset:0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(22,101,52,0.5) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 110%, rgba(10,61,31,0.4) 0%, transparent 60%),
+                linear-gradient(180deg, #052512 0%, #071A0E 40%, #041008 100%);
+        }
+        body.light-mode .stars-bg::before {
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(22,101,52,0.15) 0%, transparent 60%),
+                linear-gradient(180deg, #EDF7ED 0%, #E0F0E4 100%);
+        }
+        .star {
+            position:absolute; border-radius:50%; background:var(--gold);
+            animation: twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);
+        }
+        @keyframes twinkle {
+            0%,100% { opacity:var(--op-min,0.1); transform:scale(1); }
+            50%     { opacity:var(--op-max,0.8); transform:scale(1.5); }
+        }
+        .pattern-overlay {
+            position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.04;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.8'%3E%3Cpolygon points='40,4 55,15 55,35 40,46 25,35 25,15'/%3E%3Cpolygon points='40,14 50,21 50,34 40,41 30,34 30,21'/%3E%3Cline x1='40' y1='4' x2='40' y2='76'/%3E%3Cline x1='4' y1='40' x2='76' y2='40'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3C/g%3E%3C/svg%3E");
+            background-size:80px 80px;
+        }
+        body.light-mode .pattern-overlay { opacity:0.06; }
+
+        /* ===== APP BAR ===== */
+        .app-bar {
+            position:relative; z-index:100;
+            background: linear-gradient(135deg, var(--green-1) 0%, var(--forest) 100%);
+            border-bottom:1px solid var(--border);
+            padding:12px 16px;
+            display:flex; align-items:center; justify-content:space-between;
+            flex-shrink:0;
+            box-shadow:0 4px 24px rgba(0,0,0,0.5);
+        }
+        .app-bar::after {
+            content:''; position:absolute; bottom:0; left:0; right:0;
+            height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent);
+        }
+        .menu-btn {
+            background:var(--glass); border:1px solid var(--border);
+            color:var(--gold); font-size:17px; cursor:pointer;
+            width:42px; height:42px;
+            display:flex; align-items:center; justify-content:center;
+            border-radius:10px; transition:all 0.25s ease; backdrop-filter:blur(8px);
+        }
+        .menu-btn:hover { background:rgba(212,175,55,0.15); border-color:var(--border-h); transform:scale(1.05); }
+        .menu-btn:active { transform:scale(0.93); }
+
+        .logo { text-align:center; flex:1; }
+        .logo h1 {
+            font-family:var(--font-display); font-size:20px; font-weight:800;
+            letter-spacing:2px;
+            background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--gold-3));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            filter:drop-shadow(0 0 8px rgba(212,175,55,0.3)); display:inline-flex;
+            align-items:center; gap:8px;
+        }
+        .logo h1 .logo-icon { -webkit-text-fill-color:var(--gold); font-size:18px; }
+        .logo p {
+            font-size:9px; letter-spacing:3px; color:var(--text-dim);
+            margin-top:2px; text-transform:uppercase; font-family:var(--font-display);
+        }
+        body.light-mode .logo h1 {
+            background:linear-gradient(135deg,#8A6F1E,#D4AF37,#A07828);
+            -webkit-background-clip:text; background-clip:text;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position:fixed; top:0; right:calc(-1 * 310px);
+            width:310px; height:100vh;
+            background:var(--surface-2); backdrop-filter:blur(20px);
+            box-shadow:-4px 0 40px rgba(0,0,0,0.7);
+            transition:right 0.38s cubic-bezier(0.4,0,0.2,1);
+            z-index:1000; border-left:1px solid var(--border);
+            overflow-y:auto; display:flex; flex-direction:column;
+        }
+        .sidebar.open { right:0; }
+        .sidebar::after {
+            content:''; position:absolute; top:0; left:0;
+            width:1px; height:100%;
+            background:linear-gradient(180deg,transparent,var(--gold),transparent);
+        }
+
+        /* Sidebar Header */
+        .sidebar-header {
+            padding:24px 20px 18px;
+            background:linear-gradient(135deg,var(--green-2) 0%,var(--forest) 100%);
+            color:var(--text); text-align:center;
+            border-bottom:1px solid var(--border);
+            flex-shrink:0; position:relative; overflow:hidden;
+        }
+        .sidebar-header .sidebar-icon {
+            width:56px; height:56px;
+            background:linear-gradient(135deg,var(--green-3),var(--green-2));
+            border:2px solid var(--border-h); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 10px; font-size:24px; color:var(--gold);
+            box-shadow:0 0 20px rgba(212,175,55,0.2);
+        }
+        .sidebar-header h2 {
+            font-family:var(--font-display); font-size:17px; font-weight:700;
+            letter-spacing:1.5px; color:var(--gold); margin-bottom:3px;
+        }
+        .sidebar-header p { font-size:12px; color:var(--text-dim); }
+
+        /* ===== CONVERSATIONS ===== */
+        .sidebar-conversations {
+            display:flex; flex-direction:column;
+            padding:12px 10px; border-bottom:1px solid var(--border);
+            flex-shrink:0;
+        }
+        .sidebar-conversations-header {
+            display:flex; justify-content:space-between; align-items:center;
+            margin-bottom:10px; padding:0 4px;
+        }
+        .sidebar-conversations-header h3 {
+            font-size:11px; color:var(--gold); font-weight:600;
+            letter-spacing:1px; text-transform:uppercase;
+            display:flex; align-items:center; gap:6px;
+            font-family:var(--font-display);
+        }
+        .conv-header-actions { display:flex; align-items:center; gap:6px; }
+        .conv-count-badge {
+            font-size:10px; color:var(--text-dim);
+            background:rgba(212,175,55,0.1); border:1px solid var(--border);
+            border-radius:20px; padding:2px 8px;
+            font-family:var(--font-display);
+        }
+        .conv-count-badge span { color:var(--gold); font-weight:700; }
+
+        /* زر إضافة محادثة */
+        .new-chat-btn-small {
+            background:var(--glass); border:1px solid var(--border);
+            color:var(--gold); width:30px; height:30px; border-radius:8px;
+            font-size:13px; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            transition:all 0.2s ease;
+        }
+        .new-chat-btn-small:hover:not(:disabled) { background:rgba(212,175,55,0.2); transform:scale(1.1); }
+        .new-chat-btn-small:active:not(:disabled) { transform:scale(0.92); }
+        .new-chat-btn-small:disabled { opacity:0.35; cursor:not-allowed; }
+
+        /* قائمة المحادثات */
+        .sidebar-conversations-list {
+            display:flex; flex-direction:column; gap:5px;
+            max-height:220px; overflow-y:auto;
+        }
+
+        /* عنصر محادثة واحدة */
+        .sidebar-conversation-item {
+            display:flex; align-items:stretch;
+            background:var(--glass); border:1px solid rgba(212,175,55,0.12);
+            border-radius:10px; overflow:hidden;
+            transition:all 0.2s ease; min-height:42px;
+        }
+        .sidebar-conversation-item:hover { background:rgba(212,175,55,0.09); border-color:var(--border); }
+        .sidebar-conversation-item.active { background:rgba(212,175,55,0.14); border-color:var(--border-h); }
+
+        /* اسم المحادثة */
+        .conv-item-name {
+            flex:1; padding:0 12px; font-size:13px; cursor:pointer;
+            color:var(--text); background:none; border:none;
+            text-align:right; white-space:nowrap; overflow:hidden;
+            text-overflow:ellipsis; font-family:var(--font-ar);
+            display:flex; align-items:center; gap:8px;
+        }
+        .conv-item-name i { color:var(--gold-dim); font-size:12px; flex-shrink:0; }
+        .sidebar-conversation-item.active .conv-item-name { color:var(--gold); }
+        .sidebar-conversation-item.active .conv-item-name i { color:var(--gold); }
+
+        /* زر الحذف */
+        .conv-item-delete {
+            width:36px; flex-shrink:0;
+            background:none; border:none;
+            border-right:1px solid rgba(212,175,55,0.12);
+            color:rgba(220,80,80,0.45); font-size:12px; cursor:pointer;
+            display:flex; align-items:center; justify-content:center;
+            transition:all 0.2s ease;
+        }
+        .conv-item-delete:hover { background:rgba(220,80,80,0.13); color:var(--red); }
+
+        /* رسالة الحد الأقصى */
+        .conv-limit-msg {
+            margin-top:6px; padding:8px 10px;
+            font-size:11px; color:var(--gold);
+            background:rgba(212,175,55,0.07); border:1px solid var(--border);
+            border-radius:8px; text-align:center;
+            display:flex; align-items:center; justify-content:center; gap:5px;
+        }
+        .conv-limit-msg i { font-size:11px; }
+
+        /* ===== LEVEL CARD ===== */
+        .level-card {
+            margin:10px 10px 0;
+            padding:13px 14px;
+            background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(22,101,52,0.2));
+            border:1px solid var(--border-h); border-radius:14px;
+            position:relative; overflow:hidden; flex-shrink:0;
+        }
+        .level-card-title {
+            font-size:10px; color:var(--text-dim);
+            letter-spacing:1.5px; text-transform:uppercase;
+            font-family:var(--font-display); margin-bottom:4px;
+            display:flex; align-items:center; gap:5px;
+        }
+        .level-card-title i { color:var(--gold); font-size:10px; }
+        .level-card-name {
+            font-size:17px; font-weight:700; color:var(--gold);
+            font-family:var(--font-display); letter-spacing:1px; margin-bottom:7px;
+        }
+        .level-card-info {
+            font-size:12px; color:var(--text-dim); margin-bottom:9px;
+            display:flex; align-items:center; gap:5px;
+        }
+        .level-card-info i { color:var(--gold-2); font-size:12px; }
+        .level-card-info span { color:var(--gold-2); font-weight:700; font-size:14px; }
+        .tasks-btn {
+            width:100%; padding:8px 14px;
+            background:linear-gradient(135deg,var(--gold),var(--gold-dim));
+            color:var(--forest); border:none; border-radius:40px;
+            font-size:12px; font-weight:700; cursor:pointer;
+            font-family:var(--font-ar); transition:all 0.25s ease;
+            box-shadow:0 2px 10px rgba(212,175,55,0.3);
+            display:flex; align-items:center; justify-content:center; gap:6px;
+        }
+        .tasks-btn:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(212,175,55,0.5); }
+        .tasks-btn:active { transform:scale(0.96); }
+
+        /* ===== SIDEBAR MENU ===== */
+        .sidebar-menu { list-style:none; padding:8px 8px 12px; flex-shrink:0; }
+        .sidebar-menu li {
+            padding:12px 14px;
+            display:flex; align-items:center; gap:12px;
+            cursor:pointer; font-size:14px; font-weight:500;
+            border-right:3px solid transparent; border-radius:10px;
+            transition:all 0.2s ease; color:var(--text); margin:2px 0;
+        }
+        .sidebar-menu li:hover { background:rgba(212,175,55,0.08); border-right-color:var(--gold); padding-right:18px; }
+        .sidebar-menu li i { width:20px; font-size:15px; text-align:center; color:var(--gold); flex-shrink:0; }
+        .logout-item { color:#FF7070 !important; }
+        .logout-item i { color:#FF7070 !important; }
+        .logout-item:hover { background:rgba(255,100,100,0.08) !important; border-right-color:#FF7070 !important; }
+
+        /* ===== OVERLAY ===== */
+        .overlay { position:fixed; inset:0; background:rgba(0,0,0,0.75); backdrop-filter:blur(4px); z-index:999; display:none; }
+        .overlay.show { display:block; }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content { flex:1; overflow:hidden; display:flex; flex-direction:column; position:relative; z-index:1; }
+
+        /* ===== LOGIN SCREEN ===== */
+        .login-screen {
+            position:relative; background:var(--surface); backdrop-filter:blur(24px);
+            border-radius:24px; padding:38px 28px;
+            margin:auto; box-shadow:var(--shadow),var(--shadow-gold);
+            border:1px solid var(--border); animation:slideUp 0.5s ease;
+            max-width:380px; width:90%; overflow:hidden;
+        }
+        @keyframes slideUp {
+            from { opacity:0; transform:translateY(24px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+        .login-logo { text-align:center; margin-bottom:26px; }
+        .login-logo .moon-icon {
+            font-size:48px; color:var(--gold); display:block; margin-bottom:10px;
+            filter:drop-shadow(0 0 16px rgba(212,175,55,0.5));
+            animation:moonGlow 3s ease-in-out infinite;
+        }
+        @keyframes moonGlow {
+            0%,100% { filter:drop-shadow(0 0 10px rgba(212,175,55,0.3)); }
+            50%     { filter:drop-shadow(0 0 24px rgba(212,175,55,0.7)); }
+        }
+        .login-logo h2 {
+            font-family:var(--font-display); font-size:26px; font-weight:800; letter-spacing:2px;
+            background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--gold-3));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .login-logo p { font-size:11px; color:var(--text-dim); letter-spacing:2px; margin-top:4px; font-family:var(--font-display); }
+        .login-divider { height:1px; margin:18px 0; background:linear-gradient(90deg,transparent,var(--border-h),transparent); }
+        .login-screen input {
+            width:100%; padding:13px 18px; margin-bottom:12px;
+            border:1px solid var(--border); border-radius:50px;
+            font-size:15px; font-family:var(--font-ar);
+            background:var(--glass); color:var(--text); transition:all 0.25s ease; backdrop-filter:blur(8px);
+        }
+        body.light-mode .login-screen input { background:rgba(22,101,52,0.06); color:var(--text); }
+        .login-screen input::placeholder { color:var(--text-dim); }
+        .login-screen input:focus { border-color:var(--border-h); background:rgba(212,175,55,0.06); }
+        .login-screen button {
+            width:100%; padding:13px;
+            background:linear-gradient(135deg,var(--green-3) 0%,var(--green-4) 100%);
+            color:var(--gold); border:1px solid var(--border-h); border-radius:50px;
+            font-size:15px; font-weight:700; font-family:var(--font-ar);
+            cursor:pointer; transition:all 0.3s ease;
+            box-shadow:0 4px 20px rgba(22,101,52,0.4);
+            margin-top:6px; letter-spacing:1px;
+            display:flex; align-items:center; justify-content:center; gap:8px;
+        }
+        .login-screen button:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(22,101,52,0.5),var(--shadow-gold); }
+        .login-screen button:active { transform:scale(0.97); }
+
+        /* ===== APP SCREENS ===== */
+        #appScreens { flex:1; overflow:hidden; display:flex; flex-direction:column; }
+        #chatScreen  { flex:1; overflow:hidden; display:flex; flex-direction:column; }
+        .chat-container { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+
+        /* Welcome */
+        .welcome-message {
+            text-align:center; padding:18px 20px 14px;
+            background:linear-gradient(180deg,rgba(22,101,52,0.12) 0%,transparent 100%);
+            border-bottom:1px solid var(--border); position:relative;
+        }
+        .welcome-message::after { content:''; position:absolute; bottom:0; left:20%; right:20%; height:1px; background:linear-gradient(90deg,transparent,var(--gold-dim),transparent); }
+        .welcome-message h3 {
+            font-family:var(--font-display); font-size:19px;
+            background:linear-gradient(135deg,var(--gold-2),var(--gold));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            margin-bottom:4px; letter-spacing:1px;
+            display:flex; align-items:center; justify-content:center; gap:8px;
+        }
+        .welcome-message h3 i { -webkit-text-fill-color:var(--gold); font-size:17px; }
+        body.light-mode .welcome-message h3 { background:linear-gradient(135deg,#8A6F1E,#D4AF37); -webkit-background-clip:text; background-clip:text; }
+        .welcome-message p { font-size:13px; color:var(--text-dim); }
+
+        /* Limit info */
+        .limit-info {
+            display:flex; justify-content:space-between; align-items:center;
+            padding:9px 16px; background:rgba(22,101,52,0.1); border-bottom:1px solid var(--border);
+            font-size:12px; font-weight:600;
+        }
+        .limit-info span { display:flex; align-items:center; gap:6px; color:var(--text-dim); }
+        .limit-info span i { color:var(--gold); }
+        .reward-btn {
+            background:linear-gradient(135deg,var(--gold),var(--gold-dim)); color:var(--forest);
+            border:1px solid var(--gold-2); padding:6px 14px; border-radius:40px;
+            font-weight:700; cursor:pointer; transition:all 0.25s ease; font-size:12px;
+            font-family:var(--font-ar); box-shadow:0 2px 10px rgba(212,175,55,0.3);
+            display:flex; align-items:center; gap:5px;
+        }
+        .reward-btn:hover:not(:disabled) { transform:translateY(-1px); box-shadow:0 4px 16px rgba(212,175,55,0.5); }
+        .reward-btn:active:not(:disabled) { transform:scale(0.96); }
+        .reward-btn:disabled { opacity:0.45; cursor:not-allowed; }
+
+        /* Chat messages */
+        .chat-messages { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:14px; }
+        .message { display:flex; gap:10px; max-width:87%; animation:msgIn 0.3s ease; }
+        @keyframes msgIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+        .message.user { align-self:flex-end; flex-direction:row-reverse; }
+        .avatar {
+            width:36px; height:36px;
+            background:linear-gradient(135deg,var(--green-3),var(--green-2));
+            border-radius:50%; display:flex; align-items:center; justify-content:center;
+            color:var(--gold); font-size:15px; border:1px solid var(--border);
+            flex-shrink:0; box-shadow:0 0 12px rgba(212,175,55,0.15);
+        }
+        .message.user .avatar { background:linear-gradient(135deg,var(--gold-dim),var(--gold)); color:var(--forest); }
+        .message-content {
+            background:var(--surface); backdrop-filter:blur(12px);
+            border:1px solid var(--border); padding:11px 16px;
+            border-radius:4px 18px 18px 18px;
+            word-wrap:break-word; line-height:1.7; font-size:14px; color:var(--text);
+            box-shadow:0 2px 12px rgba(0,0,0,0.3);
+        }
+        body.light-mode .message-content { background:rgba(255,255,255,0.9); }
+        .message.user .message-content {
+            background:linear-gradient(135deg,var(--green-3) 0%,var(--green-2) 100%);
+            border-color:rgba(212,175,55,0.4); color:var(--cream);
+            border-radius:18px 4px 18px 18px;
+        }
+
+        /* Chat input */
+        .chat-input-area {
+            display:flex; gap:10px; padding:12px 14px;
+            background:var(--surface-2); backdrop-filter:blur(16px);
+            border-top:1px solid var(--border); flex-shrink:0;
+        }
+        .chat-input-area input {
+            flex:1; padding:12px 18px; border:1px solid var(--border); border-radius:50px;
+            font-size:14px; font-family:var(--font-ar); background:var(--glass); color:var(--text); transition:all 0.2s ease;
+        }
+        body.light-mode .chat-input-area input { background:rgba(22,101,52,0.06); }
+        .chat-input-area input::placeholder { color:var(--text-dim); }
+        .chat-input-area input:focus { border-color:var(--border-h); background:rgba(212,175,55,0.05); }
+        .send-btn {
+            background:linear-gradient(135deg,var(--green-3) 0%,var(--green-4) 100%);
+            color:var(--gold); border:1px solid var(--border-h);
+            width:48px; height:48px; border-radius:50%; font-size:16px;
+            cursor:pointer; display:flex; align-items:center; justify-content:center;
+            transition:all 0.25s ease; box-shadow:0 4px 16px rgba(22,101,52,0.4); flex-shrink:0;
+        }
+        .send-btn:hover { transform:translateY(-2px) rotate(-5deg); box-shadow:0 8px 24px rgba(22,101,52,0.5),var(--shadow-gold); }
+        .send-btn:active { transform:scale(0.93); }
+
+        /* ===== ATHKAR SCREEN ===== */
+        #athkarScreen { flex:1; overflow-y:auto; padding:20px; }
+        .athkar-container { background:var(--surface); backdrop-filter:blur(20px); border-radius:20px; padding:24px; border:1px solid var(--border); box-shadow:var(--shadow); animation:slideUp 0.4s ease; }
+        .athkar-header { text-align:center; margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); position:relative; }
+        .athkar-header::after { content:''; position:absolute; bottom:-1px; left:30%; right:30%; height:1px; background:var(--gold); }
+        .athkar-header h2 {
+            font-family:var(--font-display); font-size:22px; font-weight:700;
+            background:linear-gradient(135deg,var(--gold-2),var(--gold));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            letter-spacing:1px; margin-bottom:5px;
+            display:flex; align-items:center; justify-content:center; gap:10px;
+        }
+        .athkar-header h2 i { font-size:20px; -webkit-text-fill-color:var(--gold); }
+        body.light-mode .athkar-header h2 { background:linear-gradient(135deg,#8A6F1E,#D4AF37); -webkit-background-clip:text; background-clip:text; }
+        .athkar-header p { font-size:13px; color:var(--text-dim); }
+        .athkar-grid { display:flex; gap:14px; justify-content:center; margin-bottom:22px; }
+        .athkar-card {
+            flex:1; background:var(--glass); padding:26px 14px 20px;
+            border-radius:16px; text-align:center; border:1px solid var(--border);
+            cursor:pointer; transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+            position:relative; overflow:hidden;
+        }
+        .athkar-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,transparent,rgba(212,175,55,0.05)); opacity:0; transition:opacity 0.3s; }
+        .athkar-card:hover { transform:translateY(-6px); border-color:var(--border-h); box-shadow:0 12px 36px rgba(0,0,0,0.4),var(--shadow-gold); }
+        .athkar-card:hover::before { opacity:1; }
+        .athkar-card:active { transform:scale(0.97); }
+        .athkar-card i { font-size:36px; color:var(--gold); margin-bottom:12px; display:block; transition:all 0.3s ease; filter:drop-shadow(0 0 8px rgba(212,175,55,0.3)); }
+        .athkar-card:hover i { transform:scale(1.15); filter:drop-shadow(0 0 14px rgba(212,175,55,0.6)); }
+        .athkar-card h3 { font-size:15px; margin-bottom:4px; font-weight:700; color:var(--text); }
+        .athkar-card p { font-size:11px; color:var(--text-dim); }
+        .athkar-list { margin-top:16px; }
+        .athkar-list-title { color:var(--gold); margin-bottom:14px; font-family:var(--font-display); letter-spacing:1px; font-size:16px; font-weight:700; display:flex; align-items:center; gap:8px; }
+        .athkar-item { padding:13px 16px; border-bottom:1px solid rgba(212,175,55,0.15); line-height:1.85; font-size:14px; color:var(--text); transition:all 0.2s ease; border-radius:4px; }
+        .athkar-item:hover { background:rgba(212,175,55,0.05); padding-right:20px; }
+        .athkar-item:last-child { border-bottom:none; }
+
+        /* ===== SETTINGS SCREEN ===== */
+        #settingsScreen { flex:1; overflow-y:auto; padding:20px; }
+        .settings-container { background:var(--surface); backdrop-filter:blur(20px); border-radius:20px; padding:24px; border:1px solid var(--border); box-shadow:var(--shadow); animation:slideUp 0.4s ease; }
+        .settings-header { text-align:center; margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border); position:relative; }
+        .settings-header::after { content:''; position:absolute; bottom:-1px; left:35%; right:35%; height:1px; background:var(--gold); }
+        .settings-header h2 {
+            font-family:var(--font-display); font-size:22px; font-weight:700;
+            background:linear-gradient(135deg,var(--gold-2),var(--gold));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            letter-spacing:1px; display:flex; align-items:center; justify-content:center; gap:10px;
+        }
+        .settings-header h2 i { font-size:20px; -webkit-text-fill-color:var(--gold); }
+        body.light-mode .settings-header h2 { background:linear-gradient(135deg,#8A6F1E,#D4AF37); -webkit-background-clip:text; background-clip:text; }
+        .settings-item { display:flex; justify-content:space-between; align-items:center; padding:15px 0; border-bottom:1px solid rgba(212,175,55,0.1); }
+        .settings-item:last-child { border-bottom:none; }
+        .settings-item .label { display:flex; align-items:center; gap:12px; font-size:14px; font-weight:500; color:var(--text); }
+        .settings-item .label i { width:20px; font-size:15px; text-align:center; color:var(--gold); }
+        .settings-item button { background:linear-gradient(135deg,var(--green-3),var(--green-2)); color:var(--gold); border:1px solid var(--border); padding:8px 16px; border-radius:40px; cursor:pointer; font-size:12px; font-weight:600; font-family:var(--font-ar); transition:all 0.25s ease; white-space:nowrap; }
+        .settings-item button:hover { transform:translateY(-1px); border-color:var(--border-h); box-shadow:0 4px 14px rgba(22,101,52,0.4); }
+        .settings-item button:active { transform:scale(0.96); }
+        .theme-toggle { background:linear-gradient(135deg,var(--gold),var(--gold-dim)) !important; color:var(--forest) !important; border-color:var(--gold-2) !important; }
+
+        /* ===== MODALS ===== */
+        .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:2000; align-items:center; justify-content:center; }
+        .modal.show { display:flex; }
+        .modal-content {
+            background:var(--surface-2); backdrop-filter:blur(24px);
+            padding:28px 24px; border-radius:20px;
+            max-width:90%; max-height:82%; overflow:auto;
+            border:1px solid var(--border-h); box-shadow:var(--shadow),var(--shadow-gold);
+            animation:modalIn 0.35s ease; width:340px;
+        }
+        @keyframes modalIn { from{opacity:0;transform:scale(0.88);} to{opacity:1;transform:scale(1);} }
+        .modal-content h3 {
+            font-family:var(--font-display); color:var(--gold);
+            margin-bottom:16px; font-size:18px; font-weight:700; letter-spacing:0.5px;
+            display:flex; align-items:center; gap:8px;
+        }
+        .modal-content h3 i { font-size:16px; }
+        .modal-content p { line-height:1.8; font-size:14px; color:var(--text); margin-bottom:10px; }
+        .modal-close-btn { background:linear-gradient(135deg,var(--green-3),var(--green-4)); color:var(--gold); border:1px solid var(--border-h); padding:10px 28px; border-radius:40px; margin-top:16px; cursor:pointer; font-weight:700; font-family:var(--font-ar); transition:all 0.25s ease; width:100%; }
+        .modal-close-btn:hover { transform:translateY(-2px); box-shadow:var(--shadow-gold); }
+
+        /* Tasks Modal */
+        .tasks-progress-section { margin-bottom:16px; }
+        .tasks-progress-label { display:flex; justify-content:space-between; font-size:13px; color:var(--text-dim); margin-bottom:6px; align-items:center; }
+        .tasks-progress-label .label-left { display:flex; align-items:center; gap:6px; }
+        .tasks-progress-label .label-left i { color:var(--gold); font-size:12px; }
+        .tasks-progress-label strong { color:var(--gold); }
+        .tasks-progress-bar-wrap { background:rgba(212,175,55,0.1); border-radius:20px; height:10px; border:1px solid var(--border); overflow:hidden; }
+        .tasks-progress-bar { height:100%; background:linear-gradient(90deg,var(--gold-dim),var(--gold)); border-radius:20px; transition:width 0.6s ease; }
+        .tasks-upgrade-note { font-size:12px; color:var(--text-dim); text-align:center; margin-top:12px; padding:9px; background:rgba(212,175,55,0.06); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center; gap:6px; }
+        .tasks-upgrade-note i { color:var(--gold); }
+        .watch-ad-btn { width:100%; padding:11px; background:linear-gradient(135deg,var(--gold),var(--gold-dim)); color:var(--forest); border:none; border-radius:40px; font-size:14px; font-weight:700; cursor:pointer; font-family:var(--font-ar); transition:all 0.25s ease; box-shadow:0 4px 16px rgba(212,175,55,0.4); margin-top:6px; display:flex; align-items:center; justify-content:center; gap:7px; }
+        .watch-ad-btn i { font-size:13px; }
+        .watch-ad-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 8px 24px rgba(212,175,55,0.5); }
+        .watch-ad-btn:active { transform:scale(0.97); }
+        .watch-ad-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+        .secondary-btn { width:100%; padding:9px; background:transparent; color:var(--text-dim); border:1px solid var(--border); border-radius:40px; font-size:13px; cursor:pointer; font-family:var(--font-ar); margin-top:8px; transition:all 0.2s; }
+        .secondary-btn:hover { background:rgba(255,255,255,0.05); color:var(--text); }
+
+        /* ===== UTILITIES ===== */
+        .hidden { display:none !important; }
+        ::-webkit-scrollbar { width:4px; }
+        ::-webkit-scrollbar-track { background:transparent; }
+        ::-webkit-scrollbar-thumb { background:var(--gold-dim); border-radius:20px; }
+        ::-webkit-scrollbar-thumb:hover { background:var(--gold); }
+
+        @media (max-width:600px) {
+            .app-bar { padding:10px 12px; }
+            .logo h1 { font-size:17px; }
+            .send-btn { width:44px; height:44px; font-size:15px; }
+            .chat-messages { padding:12px; gap:10px; }
+            .message { max-width:92%; }
+            .athkar-grid { flex-direction:column; }
+            .modal-content { padding:20px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-bg" id="starsBg"></div>
+    <div class="pattern-overlay"></div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-icon"><i class="fa-solid fa-mosque"></i></div>
+            <h2>NexDeen AI</h2>
+            <p id="sidebarUserName">مستخدم</p>
+        </div>
+
+        <!-- قائمة المحادثات (حد أقصى 5) -->
+        <div class="sidebar-conversations">
+            <div class="sidebar-conversations-header">
+                <h3><i class="fa-regular fa-clock"></i> المحادثات</h3>
+                <div class="conv-header-actions">
+                    <div class="conv-count-badge"><span id="convCountNum">0</span> / 5</div>
+                    <button class="new-chat-btn-small" id="newChatBtnSidebar" title="محادثة جديدة">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="sidebar-conversations-list" id="conversationsListSidebar"></div>
+            <div class="conv-limit-msg hidden" id="convLimitMsg">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                وصلت للحد الأقصى — احذف محادثة لإضافة جديدة
+            </div>
+        </div>
+
+        <!-- بطاقة المستوى -->
+        <div class="level-card">
+            <div class="level-card-title"><i class="fa-solid fa-layer-group"></i> مستواك الحالي</div>
+            <div class="level-card-name" id="levelName">مبتدئ</div>
+            <div class="level-card-info">
+                <i class="fa-regular fa-envelope"></i>
+                الرسائل المتبقية: <span id="levelMsgsLeft">5</span>
+            </div>
+            <button class="tasks-btn" id="tasksBtn">
+                <i class="fa-solid fa-list-check"></i> عرض المهام
+            </button>
+        </div>
+
+        <!-- قائمة التنقل -->
+        <ul class="sidebar-menu">
+            <li id="nav-chat"><i class="fa-regular fa-comment-dots"></i> الدردشة</li>
+            <li id="nav-athkar"><i class="fa-solid fa-hands-praying"></i> الأذكار</li>
+            <li id="nav-settings"><i class="fa-solid fa-gear"></i> الإعدادات</li>
+            <li class="logout-item" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</li>
+        </ul>
+    </div>
+
+    <!-- ===== APP BAR ===== -->
+    <div class="app-bar">
+        <button class="menu-btn" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="logo">
+            <h1><i class="fa-solid fa-moon logo-icon"></i> NexDeen AI</h1>
+            <p>Nexus AI</p>
+        </div>
+        <div style="width:42px;"></div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+        <!-- تسجيل الدخول -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-logo">
+                <i class="fa-solid fa-moon moon-icon"></i>
+                <h2>NexDeen AI</h2>
+                <p>Nexus AI · الذكاء الاصطناعي الإسلامي</p>
+            </div>
+            <div class="login-divider"></div>
+            <input type="text" id="username" placeholder="اسم المستخدم" value="مستخدم">
+            <input type="password" id="password" placeholder="كلمة المرور" value="123456">
+            <button id="loginBtn"><i class="fa-solid fa-key"></i> دخول</button>
+        </div>
+
+        <!-- شاشات التطبيق -->
+        <div id="appScreens" class="hidden">
+
+            <!-- الدردشة -->
+            <div id="chatScreen">
+                <div class="chat-container">
+                    <div class="welcome-message">
+                        <h3><i class="fa-solid fa-moon"></i> بسم الله</h3>
+                        <p>اسألني ما شئت بإذن الله</p>
+                    </div>
+                    <div class="limit-info">
+                        <span><i class="fa-regular fa-envelope"></i> المتبقي: <span id="messagesLeft">5</span>/<span id="dailyLimit">5</span></span>
+                        <button class="reward-btn" id="rewardBtn">
+                            <i class="fa-solid fa-film"></i> +2
+                        </button>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            <div class="avatar"><i class="fa-solid fa-mosque"></i></div>
+                            <div class="message-content"><p>السلام عليكم ورحمة الله وبركاته</p></div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="اكتب سؤالك...">
+                        <button class="send-btn" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأذكار -->
+            <div id="athkarScreen" class="hidden">
+                <div class="athkar-container">
+                    <div class="athkar-header">
+                        <h2><i class="fa-solid fa-hands-praying"></i> الأذكار اليومية</h2>
+                        <p>اختر وقت الذكر</p>
+                    </div>
+                    <div class="athkar-grid">
+                        <div class="athkar-card" id="morningBtn">
+                            <i class="fa-solid fa-sun"></i>
+                            <h3>أذكار الصباح</h3>
+                            <p>تتجدد يومياً</p>
+                        </div>
+                        <div class="athkar-card" id="eveningBtn">
+                            <i class="fa-solid fa-moon"></i>
+                            <h3>أذكار المساء</h3>
+                            <p>تتجدد يومياً</p>
+                        </div>
+                    </div>
+                    <div id="athkarListContainer" class="athkar-list hidden">
+                        <div class="athkar-list-title" id="athkarTitle"></div>
+                        <div id="athkarItems"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الإعدادات -->
+            <div id="settingsScreen" class="hidden">
+                <div class="settings-container">
+                    <div class="settings-header">
+                        <h2><i class="fa-solid fa-gear"></i> الإعدادات</h2>
+                    </div>
+                    <div class="settings-item">
+                        <div class="label"><i class="fa-solid fa-circle-half-stroke"></i> المظهر</div>
+                        <button class="theme-toggle" id="themeToggle">الوضع الفاتح</button>
+                    </div>
+                    <div class="settings-item">
+                        <div class="label"><i class="fa-regular fa-envelope"></i> تواصل معنا</div>
+                        <button id="contactBtn">nexusai853@gmail.com</button>
+                    </div>
+                    <div class="settings-item">
+                        <div class="label"><i class="fa-solid fa-heart"></i> ادعمنا</div>
+                        <button id="supportBtn">ساهم في التطوير</button>
+                    </div>
+                    <div class="settings-item">
+                        <div class="label"><i class="fa-solid fa-shield-halved"></i> سياسة الخصوصية</div>
+                        <button id="privacyBtn">إخلاء المسؤولية</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: الخصوصية -->
+    <div class="modal" id="privacyModal">
+        <div class="modal-content">
+            <h3><i class="fa-solid fa-shield-halved"></i> سياسة الخصوصية</h3>
+            <p style="line-height:1.85;">نحن في NexDeen AI نهتم بخصوصيتك. جميع المحادثات تُخزن محلياً على جهازك ولا تُشارك مع أي طرف ثالث. نستخدم واجهة openrouter لمعالجة الأسئلة، ولا نحتفظ بسجلات لأسئلتك.</p>
+            <p style="margin-top:10px;"><strong style="color:var(--gold);">إخلاء المسؤولية:</strong> هذا التطبيق يقدم معلومات دينية للأغراض التعليمية فقط، ولا يعتبر بديلاً عن العلماء المتخصصين.</p>
+            <button class="modal-close-btn" id="closePrivacy">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- Modal: المهام -->
+    <div class="modal" id="tasksModal">
+        <div class="modal-content">
+            <h3><i class="fa-solid fa-list-check"></i> مهامك للترقية</h3>
+            <div class="tasks-progress-section">
+                <div class="tasks-progress-label">
+                    <div class="label-left"><i class="fa-solid fa-calendar-week"></i> الإعلانات الأسبوعية</div>
+                    <strong><span id="weeklyProgress">0</span> / <span id="weeklyTarget">5</span></strong>
+                </div>
+                <div class="tasks-progress-bar-wrap">
+                    <div class="tasks-progress-bar" id="weeklyBar" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="tasks-progress-section">
+                <div class="tasks-progress-label">
+                    <div class="label-left"><i class="fa-solid fa-calendar-days"></i> الإعلانات الشهرية</div>
+                    <strong><span id="monthlyProgress">0</span> / <span id="monthlyTarget">10</span></strong>
+                </div>
+                <div class="tasks-progress-bar-wrap">
+                    <div class="tasks-progress-bar" id="monthlyBar" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="tasks-upgrade-note" id="upgradeNote">
+                <i class="fa-solid fa-rocket"></i> أكمل المهام للترقية إلى المستوى التالي
+            </div>
+            <button class="watch-ad-btn" id="watchAdTaskBtn">
+                <i class="fa-solid fa-circle-play"></i> شاهد إعلاناً لإكمال مهمة
+            </button>
+            <button class="secondary-btn" id="closeTasksModal">
+                <i class="fa-solid fa-xmark"></i> إغلاق
+            </button>
+        </div>
+    </div>
+
+    <script>
+    /* ===== STARS ===== */
+    (function(){
+        const bg=document.getElementById('starsBg');
+        for(let i=0;i<55;i++){
+            const s=document.createElement('div'); s.className='star';
+            const sz=Math.random()*2.5+0.5;
+            s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*3+2).toFixed(1)}s;--delay:-${(Math.random()*4).toFixed(1)}s;--op-min:${(Math.random()*0.15).toFixed(2)};--op-max:${(Math.random()*0.6+0.3).toFixed(2)};`;
+            bg.appendChild(s);
+        }
+    })();
+
+    (function(){
+        /* ─── CONFIG ─── */
+        const API_KEY = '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';
+        const MODEL   = 'google/gemini-2.0-flash-lite-001';
+        const API_URL = 'https://nexdeenai.pro-hakrs.workers.dev/';
+        const MAX_CONVS = 5; // الحد الأقصى للمحادثات
+
+        /* ─── ADMOB ─── */
+        // Sketchware: التقط console.log وشغّل الإعلانات
+        // Rewarded ID:     ca-app-pub-1011892965724590/2656719665
+        // Interstitial ID: ca-app-pub-1011892965724590/1195105399
+
+        /* ─── LEVELS ─── */
+        const LEVELS = [
+            { name:'مبتدئ', dailyMessages:5,  weekly:5,   monthly:10  },
+            { name:'محترف', dailyMessages:13, weekly:9,   monthly:16  },
+            { name:'خبير',  dailyMessages:23, weekly:999, monthly:999 }
+        ];
+
+        /* ─── DOM ─── */
+        const $=id=>document.getElementById(id);
+        const overlay=$('overlay'), sidebar=$('sidebar'), menuToggle=$('menuToggle');
+        const loginScreen=$('loginScreen'), appScreens=$('appScreens'), loginBtn=$('loginBtn');
+        const usernameInput=$('username'), sidebarUserName=$('sidebarUserName');
+        const chatScreen=$('chatScreen'), athkarScreen=$('athkarScreen'), settingsScreen=$('settingsScreen');
+        const convList=$('conversationsListSidebar'), convCountNum=$('convCountNum'), convLimitMsg=$('convLimitMsg');
+        const newChatBtn=$('newChatBtnSidebar');
+        const chatMessages=$('chatMessages'), chatInput=$('chatInput'), sendBtn=$('sendBtn');
+        const messagesLeftSpan=$('messagesLeft'), dailyLimitSpan=$('dailyLimit'), rewardBtn=$('rewardBtn');
+        const morningBtn=$('morningBtn'), eveningBtn=$('eveningBtn');
+        const athkarListContainer=$('athkarListContainer'), athkarTitleEl=$('athkarTitle'), athkarItemsEl=$('athkarItems');
+        const themeToggle=$('themeToggle'), contactBtn=$('contactBtn'), supportBtn=$('supportBtn'), privacyBtn=$('privacyBtn');
+        const privacyModal=$('privacyModal'), closePrivacy=$('closePrivacy');
+        const levelNameEl=$('levelName'), levelMsgsLeftEl=$('levelMsgsLeft'), tasksBtn=$('tasksBtn');
+        const tasksModal=$('tasksModal'), closeTasksModal=$('closeTasksModal'), watchAdTaskBtn=$('watchAdTaskBtn');
+        const weeklyProgressEl=$('weeklyProgress'), weeklyTargetEl=$('weeklyTarget'), weeklyBarEl=$('weeklyBar');
+        const monthlyProgressEl=$('monthlyProgress'), monthlyTargetEl=$('monthlyTarget'), monthlyBarEl=$('monthlyBar');
+        const upgradeNoteEl=$('upgradeNote');
+
+        /* ─── STATE ─── */
+        let loggedIn=false, currentScreen='chat';
+        let messagesToday=0, lastResetDate='', lastWeekReset='', lastMonthReset='';
+        let rewardUsedToday=false, waitingForReward=false, msgCountInterstitial=0;
+        let userName='مستخدم', conversations=[], activeConvId=null;
+        let userLevel=0, dailyMessagesUsed=0, weeklyAds=0, monthlyAds=0;
+
+        /* ─── STORAGE ─── */
+        function save(){
+            localStorage.setItem('nexdeen_state', JSON.stringify({
+                loggedIn, messagesToday, lastResetDate, lastWeekReset, lastMonthReset,
+                rewardUsedToday, theme:document.body.classList.contains('light-mode')?'light':'dark',
+                userName, conversations, activeConvId,
+                userLevel, dailyMessagesUsed, weeklyAds, monthlyAds
+            }));
+        }
+        function load(){
+            const raw=localStorage.getItem('nexdeen_state');
+            if(raw){ try{
+                const s=JSON.parse(raw);
+                loggedIn=s.loggedIn||false; messagesToday=s.messagesToday||0;
+                lastResetDate=s.lastResetDate||''; lastWeekReset=s.lastWeekReset||''; lastMonthReset=s.lastMonthReset||'';
+                rewardUsedToday=s.rewardUsedToday||false;
+                userName=s.userName||'مستخدم'; conversations=s.conversations||[]; activeConvId=s.activeConvId||null;
+                userLevel=s.userLevel||0; dailyMessagesUsed=s.dailyMessagesUsed||0;
+                weeklyAds=s.weeklyAds||0; monthlyAds=s.monthlyAds||0;
+                if(s.theme==='light'){ document.body.classList.add('light-mode'); themeToggle.textContent='الوضع الفاتح'; }
+                else { themeToggle.textContent='الوضع الداكن'; }
+            }catch(e){} }
+            if(!conversations.length) createConv(false);
+            if(!conversations.find(c=>c.id===activeConvId)) activeConvId=conversations[0]?.id;
+            resetDaily(); resetWeekly(); resetMonthly();
+            sidebarUserName.textContent=userName;
+            renderConvList(); loadActiveConv(); updateLevelCard();
+        }
+
+        /* ─── RESETS ─── */
+        function resetDaily(){
+            const td=new Date().toDateString();
+            if(lastResetDate!==td){ messagesToday=0; dailyMessagesUsed=0; rewardUsedToday=false; lastResetDate=td; save(); }
+            updateLimit();
+        }
+        function resetWeekly(){
+            const now=new Date(), ws=new Date(now); ws.setDate(now.getDate()-now.getDay());
+            const wk=ws.toDateString();
+            if(lastWeekReset!==wk){ weeklyAds=0; lastWeekReset=wk; save(); }
+        }
+        function resetMonthly(){
+            const mk=`${new Date().getFullYear()}-${new Date().getMonth()}`;
+            if(lastMonthReset!==mk){ monthlyAds=0; lastMonthReset=mk; save(); }
+        }
+
+        /* ─── LIMIT ─── */
+        function updateLimit(){
+            const max=LEVELS[userLevel].dailyMessages, left=Math.max(0,max-messagesToday);
+            messagesLeftSpan.textContent=left; dailyLimitSpan.textContent=max;
+            chatInput.disabled=left<=0; sendBtn.disabled=left<=0;
+            rewardBtn.disabled=rewardUsedToday||waitingForReward;
+            updateLevelCard();
+        }
+        function updateLevelCard(){
+            const max=LEVELS[userLevel].dailyMessages, left=Math.max(0,max-messagesToday);
+            levelNameEl.textContent=LEVELS[userLevel].name;
+            levelMsgsLeftEl.textContent=left;
+        }
+
+        /* ─── CONVERSATIONS ─── */
+        function createConv(doSave=true){
+            if(conversations.length>=MAX_CONVS){ alert('وصلت للحد الأقصى (5 محادثات).\nاحذف محادثة أولاً.'); return; }
+            const id=Date.now().toString();
+            conversations.push({ id, title:'محادثة جديدة', messages:[{role:'bot',content:'السلام عليكم ورحمة الله وبركاته'}], createdAt:new Date().toLocaleString() });
+            activeConvId=id;
+            renderConvList(); loadActiveConv();
+            if(doSave) save();
+            closeSidebar();
+        }
+
+        function deleteConv(id, e){
+            e.stopPropagation();
+            if(!confirm('حذف هذه المحادثة؟')) return;
+            conversations=conversations.filter(c=>c.id!==id);
+            if(!conversations.length) createConv(false);
+            else if(activeConvId===id){ activeConvId=conversations[0].id; loadActiveConv(); }
+            renderConvList(); save();
+        }
+
+        function renderConvList(){
+            const n=conversations.length;
+            convCountNum.textContent=n;
+
+            /* زر الإضافة */
+            const canAdd=n<MAX_CONVS;
+            newChatBtn.disabled=!canAdd;
+            newChatBtn.title=canAdd?'محادثة جديدة':'الحد الأقصى 5 محادثات';
+
+            /* رسالة الحد */
+            convLimitMsg.classList.toggle('hidden', canAdd);
+
+            /* قائمة */
+            if(!n){ convList.innerHTML='<div style="text-align:center;padding:14px;opacity:0.5;font-size:12px;">لا توجد محادثات</div>'; return; }
+
+            convList.innerHTML=conversations.map(c=>{
+                const active=c.id===activeConvId?'active':'';
+                let title=c.title;
+                if(title==='محادثة جديدة'&&c.messages.length>1){
+                    const um=c.messages.find(m=>m.role==='user');
+                    if(um) title=um.content.substring(0,22)+(um.content.length>22?'…':'');
+                }
+                return `<div class="sidebar-conversation-item ${active}">
+                    <button class="conv-item-name" onclick="selConv('${c.id}')">
+                        <i class="fa-regular fa-comment"></i>${title}
+                    </button>
+                    <button class="conv-item-delete" title="حذف" onclick="delConv('${c.id}',event)">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        window.selConv=function(id){ activeConvId=id; renderConvList(); loadActiveConv(); save(); closeSidebar(); };
+        window.delConv=function(id,e){ deleteConv(id,e); };
+
+        function loadActiveConv(){
+            const conv=conversations.find(c=>c.id===activeConvId);
+            if(!conv) return;
+            chatMessages.innerHTML='';
+            conv.messages.forEach(m=>addMsg(m.content,m.role==='user',false));
+            chatMessages.scrollTop=chatMessages.scrollHeight;
+        }
+
+        function addMsg(text,isUser=false,doSave=true){
+            const w=document.createElement('div'); w.className=`message ${isUser?'user':'bot'}`;
+            const av=document.createElement('div'); av.className='avatar';
+            av.innerHTML=isUser?'<i class="fa-solid fa-user"></i>':'<i class="fa-solid fa-mosque"></i>';
+            const mc=document.createElement('div'); mc.className='message-content';
+            mc.innerHTML=`<p>${text.replace(/\n/g,'<br>')}</p>`;
+            w.appendChild(av); w.appendChild(mc);
+            chatMessages.appendChild(w);
+            chatMessages.scrollTop=chatMessages.scrollHeight;
+            if(doSave){
+                const conv=conversations.find(c=>c.id===activeConvId);
+                if(conv){
+                    conv.messages.push({role:isUser?'user':'bot',content:text});
+                    if(isUser&&conv.messages.filter(m=>m.role==='user').length===1)
+                        conv.title=text.substring(0,22)+(text.length>22?'…':'');
+                    renderConvList(); save();
+                }
+            }
+        }
+
+        /* ─── ADMOB BRIDGE ─── */
+        window.showRewardedAd=function(){
+            console.log('SHOW_REWARDED_AD');
+            // ← Sketchware: ca-app-pub-1011892965724590/2656719665
+            if(!window.SketchwareAdMob) setTimeout(()=>window.onAdWatched(),1000);
+        };
+        window.showInterstitialAd=function(){
+            console.log('SHOW_INTERSTITIAL_AD');
+            // ← Sketchware: ca-app-pub-1011892965724590/1195105399
+        };
+        window.onAdWatched=function(){
+            // ← Sketchware: webView.evaluateJavascript("window.onAdWatched()", null)
+            waitingForReward=false;
+            weeklyAds++; monthlyAds++;
+            if(!rewardUsedToday){ messagesToday=Math.max(0,messagesToday-2); rewardUsedToday=true; }
+            save(); updateLimit(); checkUpgrade();
+            if(tasksModal.classList.contains('show')) openTasks();
+            alert('تم تسجيل مشاهدة الإعلان بنجاح');
+        };
+        window.onRewardAdCompleted=function(ok){ if(ok) window.onAdWatched(); };
+
+        /* ─── UPGRADE ─── */
+        function checkUpgrade(){
+            if(userLevel>=LEVELS.length-1) return;
+            const l=LEVELS[userLevel];
+            if(weeklyAds>=l.weekly&&monthlyAds>=l.monthly){
+                userLevel++; weeklyAds=0; monthlyAds=0; save(); updateLimit();
+                alert(`مبروك! انتقلت إلى مستوى "${LEVELS[userLevel].name}"\nرسائلك اليومية: ${LEVELS[userLevel].dailyMessages}`);
+            }
+        }
+
+        /* ─── TASKS MODAL ─── */
+        function openTasks(){
+            const l=LEVELS[userLevel], next=LEVELS[userLevel+1];
+            weeklyProgressEl.textContent=weeklyAds;
+            weeklyTargetEl.textContent=l.weekly===999?'∞':l.weekly;
+            monthlyProgressEl.textContent=monthlyAds;
+            monthlyTargetEl.textContent=l.monthly===999?'∞':l.monthly;
+            weeklyBarEl.style.width=(l.weekly===999?100:Math.min(100,(weeklyAds/l.weekly)*100))+'%';
+            monthlyBarEl.style.width=(l.monthly===999?100:Math.min(100,(monthlyAds/l.monthly)*100))+'%';
+            if(userLevel>=LEVELS.length-1){
+                upgradeNoteEl.innerHTML='<i class="fa-solid fa-trophy"></i> أنت في أعلى مستوى!';
+                watchAdTaskBtn.disabled=true;
+            } else {
+                upgradeNoteEl.innerHTML=`<i class="fa-solid fa-rocket"></i> أكمل المهام للترقية إلى "${next.name}"`;
+                watchAdTaskBtn.disabled=false;
+            }
+            tasksModal.classList.add('show');
+        }
+
+        /* ─── API ─── */
+        const SYS=`أنت عالم دين إسلامي متخصص، اسمك "نِكْس دِين". يجب أن تلتزم بما يلي:\n1. الرد باللغة العربية الفصحى.\n2. استشهد بالقرآن الكريم بذكر السورة والآية.\n3. استشهد بالأحاديث الصحيحة.\n4. إذا سُئلت عن أمر محرم، ارفض بلطف.\n5. في نهاية كل رد، ادعُ بدعاء قصير.`;
+
+        async function getAI(msg){
+            try{
+                const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${API_KEY}`},body:JSON.stringify({model:MODEL,messages:[{role:'system',content:SYS},{role:'user',content:msg}],temperature:0.6,max_tokens:850})});
+                const d=await r.json();
+                if(d.error) return `خطأ: ${d.error.message}`;
+                return d.choices[0].message.content;
+            }catch(e){ return 'عذراً، تعذر الاتصال بالخادم.'; }
+        }
+
+        /* ─── SEND ─── */
+        async function handleSend(){
+            if(!loggedIn) return;
+            const msg=chatInput.value.trim(); if(!msg) return;
+            if(messagesToday>=LEVELS[userLevel].dailyMessages){ alert('استنفدت حصتك اليومية. استخدم زر +2 أو عد غداً.'); return; }
+            addMsg(msg,true,true); chatInput.value='';
+            messagesToday++; dailyMessagesUsed++; msgCountInterstitial++;
+            updateLimit(); save();
+            if(msgCountInterstitial>=2){ window.showInterstitialAd(); msgCountInterstitial=0; }
+            const tid='t-'+Date.now();
+            const td=document.createElement('div'); td.className='message bot'; td.id=tid;
+            td.innerHTML='<div class="avatar"><i class="fa-solid fa-mosque"></i></div><div class="message-content"><span style="opacity:0.6;font-size:20px;letter-spacing:4px;">· · ·</span></div>';
+            chatMessages.appendChild(td); chatMessages.scrollTop=chatMessages.scrollHeight;
+            const reply=await getAI(msg);
+            document.getElementById(tid)?.remove();
+            addMsg(reply,false,true);
+        }
+
+        /* ─── ATHKAR ─── */
+        const morningAthkar=['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.','أصبحنا وأصبح الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له.','اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك فلك الحمد ولك الشكر.','اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.','حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.'];
+        const eveningAthkar=['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.','أمسينا وأمسى الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له.','اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك فلك الحمد ولك الشكر.','اللهم إني أسألك خير هذه الليلة، وأعوذ بك من شر هذه الليلة وشر ما بعدها.','اللهم إني أمسيت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله.'];
+
+        function showAthkar(type){
+            const list=type==='morning'?morningAthkar:eveningAthkar;
+            athkarTitleEl.innerHTML=type==='morning'?'<i class="fa-solid fa-sun"></i> أذكار الصباح':'<i class="fa-solid fa-moon"></i> أذكار المساء';
+            athkarItemsEl.innerHTML=list.map(t=>`<div class="athkar-item">${t}</div>`).join('');
+            athkarListContainer.classList.remove('hidden');
+        }
+
+        /* ─── SCREENS ─── */
+        function showScreen(name){
+            if(currentScreen!==name) window.showInterstitialAd();
+            currentScreen=name;
+            chatScreen.classList.add('hidden'); athkarScreen.classList.add('hidden'); settingsScreen.classList.add('hidden');
+            if(name==='chat') chatScreen.classList.remove('hidden');
+            else if(name==='athkar') athkarScreen.classList.remove('hidden');
+            else if(name==='settings') settingsScreen.classList.remove('hidden');
+            closeSidebar();
+        }
+        function closeSidebar(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+
+        /* ─── INIT ─── */
+        function init(){
+            load();
+            if(loggedIn){ loginScreen.classList.add('hidden'); appScreens.classList.remove('hidden'); showScreen('chat'); }
+            else { loginScreen.classList.remove('hidden'); appScreens.classList.add('hidden'); }
+
+            menuToggle.onclick=()=>{ sidebar.classList.toggle('open'); overlay.classList.toggle('show'); };
+            overlay.onclick=closeSidebar;
+            $('nav-chat').onclick=()=>showScreen('chat');
+            $('nav-athkar').onclick=()=>showScreen('athkar');
+            $('nav-settings').onclick=()=>showScreen('settings');
+            $('logoutBtn').onclick=()=>{ loggedIn=false; localStorage.removeItem('nexdeen_state'); loginScreen.classList.remove('hidden'); appScreens.classList.add('hidden'); closeSidebar(); };
+
+            loginBtn.onclick=()=>{
+                userName=usernameInput.value.trim()||'مستخدم'; loggedIn=true;
+                sidebarUserName.textContent=userName;
+                loginScreen.classList.add('hidden'); appScreens.classList.remove('hidden');
+                showScreen('chat'); save();
+            };
+
+            sendBtn.onclick=handleSend;
+            chatInput.addEventListener('keypress',e=>{ if(e.key==='Enter') handleSend(); });
+
+            rewardBtn.onclick=()=>{
+                if(rewardUsedToday){ alert('استخدمت زر +2 اليوم.'); return; }
+                if(waitingForReward){ alert('الإعلان قيد التحميل.'); return; }
+                waitingForReward=true; updateLimit(); window.showRewardedAd();
+            };
+
+            newChatBtn.onclick=()=>createConv(true);
+            morningBtn.onclick=()=>showAthkar('morning');
+            eveningBtn.onclick=()=>showAthkar('evening');
+            themeToggle.onclick=()=>{
+                document.body.classList.toggle('light-mode');
+                themeToggle.textContent=document.body.classList.contains('light-mode')?'الوضع الفاتح':'الوضع الداكن';
+                save();
+            };
+            contactBtn.onclick=()=>window.location.href='mailto:nexusai853@gmail.com';
+            supportBtn.onclick=()=>window.open('https://ko-fi.com/nexusaidonate','_blank');
+            privacyBtn.onclick=()=>privacyModal.classList.add('show');
+            closePrivacy.onclick=()=>privacyModal.classList.remove('show');
+            tasksBtn.onclick=openTasks;
+            closeTasksModal.onclick=()=>tasksModal.classList.remove('show');
+            watchAdTaskBtn.onclick=window.showRewardedAd;
+        }
+
+        init();
+    })();
+    </script>
+</body>
+</html>
